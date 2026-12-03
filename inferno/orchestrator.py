@@ -5,7 +5,7 @@ embedded in core.main:  health probing, readiness state machine, process
 restart coordination, and the per-tick inference loop decision logic.
 
 Functions accept primitives, dicts, and callbacks — never FastAPI app.state.
-The Potato layer (core.main) maps between app.state and these interfaces.
+The Camote layer (core.main) maps between app.state and these interfaces.
 """
 
 from __future__ import annotations
@@ -290,7 +290,7 @@ async def ensure_mmproj_for_launch(
     """Resolve or download the mmproj for launch.
 
     *download_fn* is an async callback ``(model_id) -> (ok, reason, filename)``
-    injected by the Potato layer.  Returns the path or ``None``.
+    injected by the Camote layer.  Returns the path or ``None``.
     """
     resolved_dir = models_dir
     try:

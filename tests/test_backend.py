@@ -75,9 +75,9 @@ async def test_fake_stream_uses_test_mode_prefill_and_chunk_delay(monkeypatch: p
     async def _fake_sleep(delay: float) -> None:
         sleep_calls.append(delay)
 
-    monkeypatch.setenv("POTATO_TEST_MODE", "1")
-    monkeypatch.setenv("POTATO_FAKE_PREFILL_DELAY_MS", "250")
-    monkeypatch.setenv("POTATO_FAKE_STREAM_CHUNK_DELAY_MS", "40")
+    monkeypatch.setenv("CAMOTE_TEST_MODE", "1")
+    monkeypatch.setenv("CAMOTE_FAKE_PREFILL_DELAY_MS", "250")
+    monkeypatch.setenv("CAMOTE_FAKE_STREAM_CHUNK_DELAY_MS", "40")
     monkeypatch.setattr(backend.asyncio, "sleep", _fake_sleep)
 
     repo = backend.FakeLlamaRepository()
@@ -105,8 +105,8 @@ async def test_fake_stream_honors_prefill_delay_override_without_test_mode(monke
     async def _fake_sleep(delay: float) -> None:
         sleep_calls.append(delay)
 
-    monkeypatch.delenv("POTATO_TEST_MODE", raising=False)
-    monkeypatch.setenv("POTATO_FAKE_PREFILL_DELAY_MS", "250")
+    monkeypatch.delenv("CAMOTE_TEST_MODE", raising=False)
+    monkeypatch.setenv("CAMOTE_FAKE_PREFILL_DELAY_MS", "250")
     monkeypatch.setattr(backend.asyncio, "sleep", _fake_sleep)
 
     repo = backend.FakeLlamaRepository()
@@ -134,7 +134,7 @@ def test_fake_content_has_fake_marker_and_last_user_message():
     content = backend._fake_content(payload)
 
     assert "[fake-llama.cpp]" in content
-    assert "Potato OS" in content
+    assert "Camote OS" in content
     assert "what is next for CS?" in content
 
 
@@ -172,9 +172,9 @@ def test_fake_content_is_deterministic_when_seed_is_provided():
 
 
 def test_fake_default_timing_targets_about_five_tokens_per_second(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.delenv("POTATO_TEST_MODE", raising=False)
-    monkeypatch.delenv("POTATO_FAKE_PREFILL_DELAY_MS", raising=False)
-    monkeypatch.delenv("POTATO_FAKE_STREAM_CHUNK_DELAY_MS", raising=False)
+    monkeypatch.delenv("CAMOTE_TEST_MODE", raising=False)
+    monkeypatch.delenv("CAMOTE_FAKE_PREFILL_DELAY_MS", raising=False)
+    monkeypatch.delenv("CAMOTE_FAKE_STREAM_CHUNK_DELAY_MS", raising=False)
 
     prefill_s, chunk_s = backend._read_fake_timing_config()
     assert prefill_s == 0.0

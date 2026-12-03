@@ -2,7 +2,7 @@
 
 Assembles the complete CLI argument list for llama-server from
 pre-computed configuration values.  Pure function — no file I/O,
-no environment variable reads, no imports from Potato product code.
+no environment variable reads, no imports from Camote product code.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def build_llama_server_args(
 
     All business decisions (vision, device tuning, runtime family) must be
     resolved by the caller before invoking this function.  This keeps the
-    builder free of I/O and Potato-specific imports.
+    builder free of I/O and Camote-specific imports.
     """
     args: list[str] = [
         str(llama_server_bin),

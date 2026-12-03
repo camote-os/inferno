@@ -198,7 +198,7 @@ wheels = [
 ]
 
 [[package]]
-name = "potato-inferno"
+name = "camote-inferno"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

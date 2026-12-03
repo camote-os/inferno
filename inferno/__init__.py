@@ -1,18 +1,18 @@
-"""Inferno -- Potato OS inference layer.
+"""Inferno -- Camote OS inference layer.
 
 Inferno owns the runtime-facing side of inference: backend proxying,
 model family classification, model registry, settings normalization,
 projector management, and adapter processes.  Everything between
-"Potato says run this model" and "here is the OpenAI-compatible response"
+"Camote says run this model" and "here is the OpenAI-compatible response"
 lives here.
 
 Boundary contract
 -----------------
-Potato (caller) provides:
+Camote (caller) provides:
     - Base URL of the active inference runtime
     - Chat backend mode ("llama" | "fake" | "auto")
     - Model filename and optional source URL (for projector resolution)
-    - POTATO_MODEL_PATH env var (for LiteRT adapter startup)
+    - CAMOTE_MODEL_PATH env var (for LiteRT adapter startup)
     - Hardware/device/OS inputs (memory, device class, runtime binaries)
     - ModelStoreConfig with filesystem paths and product-level defaults
 
@@ -37,7 +37,7 @@ Inferno (this package) provides:
 
 Inferno does NOT import from core.model_state, core.runtime_state,
 core.settings, core.deps, or any apps/ code.  The dependency arrow
-points one way: Potato -> Inferno, never Inferno -> Potato.
+points one way: Camote -> Inferno, never Inferno -> Camote.
 """
 
 from .backend import (

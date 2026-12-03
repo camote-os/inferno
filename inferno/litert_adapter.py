@@ -1,7 +1,7 @@
 """LiteRT adapter — OpenAI-compatible HTTP wrapper around litert-lm-api.
 
 Runs as a standalone FastAPI process on the same port as llama-server (8080),
-exposing /health and /v1/chat/completions so Potato's existing proxy works
+exposing /health and /v1/chat/completions so Camote's existing proxy works
 unchanged.
 
 Conversation persistence: a single Conversation is kept alive across requests
@@ -96,9 +96,9 @@ def _reset_conversation() -> None:
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
     global _engine, _vision_enabled
-    model_path = os.environ.get("POTATO_MODEL_PATH", "")
+    model_path = os.environ.get("CAMOTE_MODEL_PATH", "")
     if not model_path:
-        logger.error("POTATO_MODEL_PATH not set")
+        logger.error("CAMOTE_MODEL_PATH not set")
     elif litert_lm is None:
         logger.error("litert_lm package not installed — pip install litert-lm-api")
     else:
@@ -333,7 +333,7 @@ async def chat_completions(request: Request):
         )
 
     stream = payload.get("stream", False)
-    model_name = payload.get("model", os.environ.get("POTATO_MODEL_PATH", "litert"))
+    model_name = payload.get("model", os.environ.get("CAMOTE_MODEL_PATH", "litert"))
 
     async with _lock:
         try:

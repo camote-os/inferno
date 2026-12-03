@@ -36,7 +36,7 @@ from inferno.orchestrator import (
 @pytest.fixture
 def tick_env(tmp_path: Path) -> dict[str, Any]:
     """Minimal filesystem + paths for tick tests."""
-    base = tmp_path / "potato"
+    base = tmp_path / "camote"
     models_dir = base / "models"
     models_dir.mkdir(parents=True)
 

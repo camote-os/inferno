@@ -6,7 +6,7 @@ normalization, registry CRUD, file operations, and projector download.
 
 Product-specific defaults (device class, default model selection) are
 injected via ModelStoreConfig — this module never imports from
-core.model_state, core.runtime_state, or any Potato-specific code.
+core.model_state, core.runtime_state, or any Camote-specific code.
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ DEFAULT_MODEL_VISION_SETTINGS: dict[str, Any] = {
 class ModelStoreConfig:
     """Filesystem and product-policy context for model registry operations.
 
-    This bundles the paths and defaults that the Potato layer injects so
+    This bundles the paths and defaults that the Camote layer injects so
     that Inferno never needs to import RuntimeConfig.
     """
 
