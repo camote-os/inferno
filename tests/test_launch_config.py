@@ -13,13 +13,13 @@ from inferno.launch_config import build_llama_server_args
 
 def test_basic_args_include_all_mandatory_flags():
     args = build_llama_server_args(
-        llama_server_bin="/opt/potato/llama/bin/llama-server",
-        model_path="/opt/potato/models/Qwen3.5-2B-Q4_K_M.gguf",
-        slot_save_path="/opt/potato/state/llama-slots",
+        llama_server_bin="/opt/camote/llama/bin/llama-server",
+        model_path="/opt/camote/models/Qwen3.5-2B-Q4_K_M.gguf",
+        slot_save_path="/opt/camote/state/llama-slots",
     )
-    assert args[0] == "/opt/potato/llama/bin/llama-server"
+    assert args[0] == "/opt/camote/llama/bin/llama-server"
     assert "--model" in args
-    assert "/opt/potato/models/Qwen3.5-2B-Q4_K_M.gguf" in args
+    assert "/opt/camote/models/Qwen3.5-2B-Q4_K_M.gguf" in args
     assert "--host" in args
     assert "--port" in args
     assert "--ctx-size" in args

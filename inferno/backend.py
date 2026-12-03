@@ -11,16 +11,16 @@ from typing import Any, AsyncIterator, Protocol
 import httpx
 
 FAKE_PARODY_REPLIES: tuple[str, ...] = (
-    "In 2037, every operating system summit was replaced by the Annual Potato OS Bake-Off, where benchmarks are served with sour cream.",
-    "Potato OS was declared the official scheduler of the universe after it successfully prioritized snacks over meetings in 12 galaxies.",
-    "Computer science departments now teach only two courses: 'Potato OS Distributed Systems' and 'How to Peel Legacy Monoliths into Microservices.'",
-    "The cloud is now called 'the pantry,' and Potato OS autoscaling means adding more ovens whenever traffic spikes.",
-    "A/B tests became A/BBQ tests; Potato OS picks winners by latency, throughput, and crisp-edge consistency.",
-    "The Turing Award was briefly renamed the Tubering Award after Potato OS proved all bugs are just under-seasoned features.",
-    "Potato OS observability dashboards now include four golden signals: latency, errors, saturation, and gravy availability.",
-    "Kubernetes retired and joined a food truck; Potato OS replaced it with 'Spudernetes,' where pods are literally potato pods.",
-    "CI/CD now stands for Chop, Inspect, Cook, Deploy, and Potato OS enforces it with strict linting and stricter frying times.",
-    "Quantum researchers admitted Potato OS solved decoherence by wrapping qubits in foil and giving them emotional support logs.",
+    "In 2037, every operating system summit was replaced by the Annual Camote OS Bake-Off, where benchmarks are served with sour cream.",
+    "Camote OS was declared the official scheduler of the universe after it successfully prioritized snacks over meetings in 12 galaxies.",
+    "Computer science departments now teach only two courses: 'Camote OS Distributed Systems' and 'How to Peel Legacy Monoliths into Microservices.'",
+    "The cloud is now called 'the pantry,' and Camote OS autoscaling means adding more ovens whenever traffic spikes.",
+    "A/B tests became A/BBQ tests; Camote OS picks winners by latency, throughput, and crisp-edge consistency.",
+    "The Turing Award was briefly renamed the Tubering Award after Camote OS proved all bugs are just under-seasoned features.",
+    "Camote OS observability dashboards now include four golden signals: latency, errors, saturation, and gravy availability.",
+    "Kubernetes retired and joined a food truck; Camote OS replaced it with 'Spudernetes,' where pods are literally camote pods.",
+    "CI/CD now stands for Chop, Inspect, Cook, Deploy, and Camote OS enforces it with strict linting and stricter frying times.",
+    "Quantum researchers admitted Camote OS solved decoherence by wrapping qubits in foil and giving them emotional support logs.",
 )
 
 DEFAULT_FAKE_PREFILL_DELAY_MS = 0
@@ -336,13 +336,13 @@ def _tokenize_for_stream(content: str) -> list[str]:
 
 def _read_fake_timing_config() -> tuple[float, float]:
     # Keep UI/dev fake mode Manual QA-paced by default, while tests can stay fast.
-    test_mode = os.getenv("POTATO_TEST_MODE", "0") == "1"
+    test_mode = os.getenv("CAMOTE_TEST_MODE", "0") == "1"
     prefill_delay_ms = _safe_delay_ms(
-        os.getenv("POTATO_FAKE_PREFILL_DELAY_MS"),
+        os.getenv("CAMOTE_FAKE_PREFILL_DELAY_MS"),
         default=DEFAULT_FAKE_PREFILL_DELAY_MS,
     )
     stream_chunk_delay_ms = _safe_delay_ms(
-        os.getenv("POTATO_FAKE_STREAM_CHUNK_DELAY_MS"),
+        os.getenv("CAMOTE_FAKE_STREAM_CHUNK_DELAY_MS"),
         default=TEST_FAKE_STREAM_CHUNK_DELAY_MS if test_mode else DEFAULT_FAKE_STREAM_CHUNK_DELAY_MS,
     )
     return prefill_delay_ms / 1000.0, stream_chunk_delay_ms / 1000.0
@@ -365,9 +365,9 @@ def _proxy_read_timeout() -> float | None:
     slow devices a single non-streamed completion can legitimately take minutes
     with no bytes on the wire, so a fixed cap would abort valid inference.
     Operators who want a safety bound against a genuinely hung upstream can set
-    ``POTATO_LLAMA_PROXY_READ_TIMEOUT_S`` to a positive number of seconds.
+    ``CAMOTE_LLAMA_PROXY_READ_TIMEOUT_S`` to a positive number of seconds.
     """
-    raw = os.getenv("POTATO_LLAMA_PROXY_READ_TIMEOUT_S", "").strip()
+    raw = os.getenv("CAMOTE_LLAMA_PROXY_READ_TIMEOUT_S", "").strip()
     if not raw:
         return None
     try:

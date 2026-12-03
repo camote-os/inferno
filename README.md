@@ -1,23 +1,23 @@
 # inferno
 
-Standalone inference runtime and orchestration layer for **Potato OS**, the
+Standalone inference runtime and orchestration layer for **Camote OS**, the
 on-device LLM stack for Raspberry Pi. Inferno owns everything between
-*"Potato says run this model"* and *"here is the OpenAI-compatible response"*:
+*"Camote says run this model"* and *"here is the OpenAI-compatible response"*:
 backend proxying, model-family classification, the model registry, runtime
 (llama.cpp / ik_llama / LiteRT) lifecycle management, settings normalization,
 projector resolution, and the inference-process readiness state machine.
 
-The package name is `potato-inferno`; the import name is `inferno`.
+The package name is `camote-inferno`; the import name is `inferno`.
 
 ---
 
 ## Design boundary
 
-Inferno is extracted from Potato OS so that the inference layer can be tested
+Inferno is extracted from Camote OS so that the inference layer can be tested
 and evolved on its own. The dependency arrow points **one way**:
 
 ```
-Potato (caller)  ──▶  Inferno (this package)
+Camote (caller)  ──▶  Inferno (this package)
 ```
 
 Inferno never imports from `core.model_state`, `core.runtime_state`,
@@ -27,9 +27,9 @@ is injected by the caller via config dataclasses (`ModelStoreConfig`,
 dicts, and callbacks — never a FastAPI `app.state`.
 
 > **Note on coupling.** The import boundary is clean, but Inferno still speaks
-> Potato's vocabulary: it reads `POTATO_*` environment variables (see below),
-> writes a `.potato-llama-runtime-bundle.json` marker, and classifies hardware
-> into Raspberry Pi device classes. A consumer outside Potato OS must adopt
+> Camote's vocabulary: it reads `CAMOTE_*` environment variables (see below),
+> writes a `.camote-llama-runtime-bundle.json` marker, and classifies hardware
+> into Raspberry Pi device classes. A consumer outside Camote OS must adopt
 > these conventions.
 >
 > Logging is namespaced under the package's own `inferno.*` logger tree (each
@@ -87,11 +87,11 @@ Dev dependencies: `pytest`, `pytest-xdist`, `respx`.
 ## Running the LiteRT adapter
 
 The adapter is an OpenAI-compatible HTTP shim around `litert-lm` that exposes
-`/health` and `/v1/chat/completions` on the same port Potato's proxy expects
+`/health` and `/v1/chat/completions` on the same port Camote's proxy expects
 (8080), so the rest of the stack works unchanged.
 
 ```bash
-POTATO_MODEL_PATH=/path/to/model.litertlm \
+CAMOTE_MODEL_PATH=/path/to/model.litertlm \
     uvicorn inferno.litert_adapter:app --host 0.0.0.0 --port 8080
 ```
 
@@ -105,12 +105,12 @@ turns — see the module docstring for the continuation/reset semantics.
 
 | Variable | Consumed by | Purpose |
 | --- | --- | --- |
-| `POTATO_MODEL_PATH` | `litert_adapter` | Path to the model the LiteRT engine loads at startup. |
-| `POTATO_TEST_MODE` | `backend` | When `1`, fake-backend streaming uses a fast chunk delay for tests. |
-| `POTATO_FAKE_PREFILL_DELAY_MS` | `backend` | Override the fake backend's prefill delay (ms, clamped 0–60000). |
-| `POTATO_FAKE_STREAM_CHUNK_DELAY_MS` | `backend` | Override the fake backend's per-chunk stream delay (ms, clamped 0–60000). |
-| `POTATO_LLAMA_RUNTIME_BUNDLE_ROOTS` | `runtime_manager` | `os.pathsep`-separated list of directories to search for llama runtime bundles, overriding the built-in defaults. |
-| `POTATO_LLAMA_PROXY_READ_TIMEOUT_S` | `backend` | Optional read timeout (seconds) for the llama.cpp proxy. Unset/empty means unbounded (the default), since a slow device may legitimately take minutes per completion; set a positive value to bound a hung upstream. |
+| `CAMOTE_MODEL_PATH` | `litert_adapter` | Path to the model the LiteRT engine loads at startup. |
+| `CAMOTE_TEST_MODE` | `backend` | When `1`, fake-backend streaming uses a fast chunk delay for tests. |
+| `CAMOTE_FAKE_PREFILL_DELAY_MS` | `backend` | Override the fake backend's prefill delay (ms, clamped 0–60000). |
+| `CAMOTE_FAKE_STREAM_CHUNK_DELAY_MS` | `backend` | Override the fake backend's per-chunk stream delay (ms, clamped 0–60000). |
+| `CAMOTE_LLAMA_RUNTIME_BUNDLE_ROOTS` | `runtime_manager` | `os.pathsep`-separated list of directories to search for llama runtime bundles, overriding the built-in defaults. |
+| `CAMOTE_LLAMA_PROXY_READ_TIMEOUT_S` | `backend` | Optional read timeout (seconds) for the llama.cpp proxy. Unset/empty means unbounded (the default), since a slow device may legitimately take minutes per completion; set a positive value to bound a hung upstream. |
 
 ---
 

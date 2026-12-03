@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "potato-inferno"
+name = "camote-inferno"
 version = "0.1.0"
-description = "Inference layer for Potato OS"
+description = "Inference layer for Camote OS"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

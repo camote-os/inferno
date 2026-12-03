@@ -43,7 +43,7 @@ DEVICE_CLOCK_LIMITS: dict[str, dict[str, int]] = {
     "pi4": {"cpu_max_hz": 1_800_000_000, "gpu_max_hz": 500_000_000},
 }
 
-LLAMA_RUNTIME_BUNDLE_MARKER_FILENAME = ".potato-llama-runtime-bundle.json"
+LLAMA_RUNTIME_BUNDLE_MARKER_FILENAME = ".camote-llama-runtime-bundle.json"
 
 MODEL_LOADING_INACTIVE: dict[str, Any] = {
     "active": False,
@@ -65,7 +65,7 @@ MODEL_UPLOAD_PI_16GB_MEMORY_THRESHOLD_BYTES = 12 * 1024 * 1024 * 1024
 class RuntimeStoreConfig:
     """Filesystem and device context for runtime management operations.
 
-    This bundles the paths and device info that the Potato layer injects
+    This bundles the paths and device info that the Camote layer injects
     so that Inferno never needs to import RuntimeConfig.
     """
 
@@ -357,13 +357,13 @@ def _llama_runtime_bundle_readme_fields(bundle_dir: Path) -> dict[str, str]:
 
 def _default_llama_runtime_bundle_roots(base_dir: Path) -> list[Path]:
     # Only the product-managed bundle directory. Additional search roots must
-    # be supplied explicitly via POTATO_LLAMA_RUNTIME_BUNDLE_ROOTS rather than
+    # be supplied explicitly via CAMOTE_LLAMA_RUNTIME_BUNDLE_ROOTS rather than
     # baked-in absolute paths.
     return [base_dir / "llama-bundles"]
 
 
 def get_llama_runtime_bundle_roots(base_dir: Path) -> list[Path]:
-    raw = os.getenv("POTATO_LLAMA_RUNTIME_BUNDLE_ROOTS", "").strip()
+    raw = os.getenv("CAMOTE_LLAMA_RUNTIME_BUNDLE_ROOTS", "").strip()
     candidates: list[Path]
     if raw:
         candidates = [Path(part).expanduser() for part in raw.split(os.pathsep) if part.strip()]
@@ -547,7 +547,7 @@ def build_large_model_compatibility(
 ) -> dict[str, Any]:
     """Build large model compatibility status.
 
-    Potato provides pre-computed values (threshold, storage, pi_model_name)
+    Camote provides pre-computed values (threshold, storage, pi_model_name)
     so inferno doesn't need to probe hardware or read env vars.
     """
     override_enabled = (
