@@ -28,6 +28,7 @@ Inferno (this package) provides:
     - projector_repo_for_model     resolve HuggingFace projector repo
     - recommended_runtime_for_model  preferred runtime family for a model
     - build_llama_server_args      pure function to build CLI args
+    - build_hardware_profile       pure single hardware profile from inputs
     - ModelStoreConfig             filesystem/policy config for registry ops
     - Model registry functions     ensure/save/register/delete/update state
     - Format handling              model_format_for_filename, validate_model_url_format
@@ -48,6 +49,7 @@ from .backend import (
     FakeLlamaRepository,
     LlamaCppRepository,
 )
+from .hardware_profile import build_hardware_profile
 from .launch_config import build_llama_server_args
 from .model_families import (
     build_model_projector_status,
@@ -165,6 +167,7 @@ __all__ = [
     "VALID_MODEL_EXTENSIONS",
     "any_model_ready",
     "apply_model_chat_defaults",
+    "build_hardware_profile",
     "build_large_model_compatibility",
     "build_llama_large_model_override_status",
     "build_llama_memory_loading_status",
