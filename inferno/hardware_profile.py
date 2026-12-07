@@ -1,11 +1,13 @@
 """Single hardware profile for Camote OS.
 
 One block that describes what the device can do: device class, CPU feature
-flags, memory, the active model's size and whether it fits, and the runtime
-family inferno recommends for the device.
+flags, memory, and the active model's size and whether it fits in the memory
+that is actually available.
 
 This module is pure. Camote probes the hardware (``/proc``, psutil,
 vcgencmd) and injects the values; inferno never touches the host itself.
+Runtime compatibility stays in ``runtime_manager.check_runtime_device_compatibility``
+where it is evaluated against the family actually installed.
 """
 
 from __future__ import annotations
@@ -13,25 +15,10 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
-from .runtime_manager import (
-    check_runtime_device_compatibility,
-    classify_runtime_device,
-)
+from .runtime_manager import classify_runtime_device
 
 # CPU features the profile reports. Missing input means "unavailable".
 CPU_FEATURE_FLAGS: tuple[str, ...] = ("dotprod", "i8mm", "asimd")
-
-
-def _recommended_family_for_device(device_class: str) -> str:
-    """Runtime family inferno recommends by default for a device class.
-
-    Pi 5 has dotprod/i8mm (Cortex-A76) so ik_llama is the default; Pi 4 is
-    ARMv8.0-A and must use llama_cpp. Unknown hardware gets llama_cpp
-    because it is the broadly compatible family.
-    """
-    if device_class.startswith("pi5-"):
-        return "ik_llama"
-    return "llama_cpp"
 
 
 def _optional_bytes(value: int | None) -> int | None:
@@ -68,9 +55,6 @@ def build_hardware_profile(
     if size_bytes is not None and available_bytes is not None:
         fits_available = size_bytes <= available_bytes
 
-    family = _recommended_family_for_device(device_class)
-    compatibility = check_runtime_device_compatibility(device_class, family)
-
     return {
         "device_class": device_class,
         "cpu_features": cpu_flags,
@@ -81,11 +65,5 @@ def build_hardware_profile(
         "model": {
             "size_bytes": size_bytes,
             "fits_available": fits_available,
-        },
-        "runtime_compatibility": {
-            "family": family,
-            "compatible": bool(compatibility["compatible"]),
-            "reason": compatibility["reason"],
-            "recommended_family": compatibility["recommended_family"],
         },
     }
