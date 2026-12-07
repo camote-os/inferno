@@ -190,9 +190,7 @@ def model_supports_vision_filename(filename: str | None) -> bool:
         return True
     from .model_families import is_gemma4_filename
 
-    if is_gemma4_filename(value):
-        return True
-    return False
+    return is_gemma4_filename(value)
 
 
 # ---------------------------------------------------------------------------
@@ -347,9 +345,7 @@ def _is_discoverable_local_model_filename(filename: str) -> bool:
     if not _has_valid_model_extension(name):
         return False
     stem = Path(name).stem.lower()
-    if stem.startswith("mmproj") or "mmproj" in stem:
-        return False
-    return True
+    return "mmproj" not in stem
 
 
 # ---------------------------------------------------------------------------
@@ -777,7 +773,10 @@ def download_default_projector_for_model(store: ModelStoreConfig, model_id: str)
     """
     import httpx
 
-    from .model_families import default_projector_candidates_for_model, projector_repo_for_model
+    from .model_families import (
+        default_projector_candidates_for_model,
+        projector_repo_for_model,
+    )
 
     state = ensure_models_state(store)
     model = get_model_by_id(state, model_id)
@@ -841,7 +840,7 @@ def download_default_projector_for_model(store: ModelStoreConfig, model_id: str)
                     for g in _generics:
                         (models_dir / g).unlink(missing_ok=True)
                 return True, "downloaded", local_name
-            except Exception:
+            except Exception:  # noqa: BLE001 - any failure falls through to the next candidate
                 part_path.unlink(missing_ok=True)
                 continue
     finally:
