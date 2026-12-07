@@ -86,7 +86,7 @@ def _reset_conversation() -> None:
         try:
             _conversation.__exit__(None, None, None)
         except Exception:
-            pass
+            logger.warning("Closing previous LiteRT conversation failed", exc_info=True)
     _conversation = _engine.create_conversation()
     _conversation.__enter__()
     _conversation_history = []
@@ -116,7 +116,7 @@ async def _lifespan(app: FastAPI):
         try:
             _conversation.__exit__(None, None, None)
         except Exception:
-            pass
+            logger.warning("Closing LiteRT conversation failed", exc_info=True)
         _conversation = None
     if _engine is not None:
         try:
@@ -312,7 +312,7 @@ async def chat_completions(request: Request):
 
     try:
         payload = await request.json()
-    except Exception:
+    except Exception:  # noqa: BLE001 - malformed body or early disconnect both map to 400
         return JSONResponse(
             status_code=400,
             content={"error": {"message": "Invalid JSON", "type": "invalid_request_error", "code": "invalid_json"}},

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar, Self
 
 import httpx
 import pytest
@@ -184,7 +184,7 @@ def test_fake_default_timing_targets_about_five_tokens_per_second(monkeypatch: p
 class _TimeoutCapturingClient:
     """Fake httpx.AsyncClient that captures the timeout and raises ReadTimeout."""
 
-    captured_timeouts: list[httpx.Timeout] = []
+    captured_timeouts: ClassVar[list[httpx.Timeout]] = []
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         timeout = kwargs.get("timeout")
@@ -203,10 +203,10 @@ class _TimeoutCapturingClient:
     async def aclose(self) -> None:
         pass
 
-    async def __aenter__(self) -> "_TimeoutCapturingClient":
+    async def __aenter__(self) -> Self:
         return self
 
-    async def __aexit__(self, *args: Any) -> None:
+    async def __aexit__(self, *args: object) -> None:
         pass
 
 

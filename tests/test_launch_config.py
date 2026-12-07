@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-
 from inferno.launch_config import build_llama_server_args
-
 
 # ---------------------------------------------------------------------------
 # Basic arg construction

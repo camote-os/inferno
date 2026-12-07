@@ -611,9 +611,7 @@ def build_llama_runtime_status(
             store.device_class, slot.get("family", "")
         )
         family = slot.get("family", "")
-        if family == "litert" and active_is_gguf:
-            slot["compatible"] = False
-        elif family in LLAMA_SERVER_RUNTIME_FAMILIES and active_is_litertlm:
+        if family == "litert" and active_is_gguf or family in LLAMA_SERVER_RUNTIME_FAMILIES and active_is_litertlm:
             slot["compatible"] = False
         else:
             slot["compatible"] = compat["compatible"]

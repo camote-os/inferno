@@ -12,8 +12,9 @@ from __future__ import annotations
 
 import logging
 import time
+from collections.abc import Awaitable, Callable
 from pathlib import Path
-from typing import Any, Awaitable, Callable, NamedTuple
+from typing import Any, NamedTuple
 
 import httpx
 
@@ -297,7 +298,7 @@ async def ensure_mmproj_for_launch(
         active_filename = str(active_model.get("filename") or "")
         resolved_dir = resolve_model_runtime_path(models_dir, active_filename).parent
     except Exception:
-        pass
+        logger.debug("Could not resolve model runtime path, using models dir", exc_info=True)
 
     try:
         return resolve_mmproj_for_launch(models_dir, resolved_dir, active_model, installed_family)

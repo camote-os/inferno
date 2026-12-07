@@ -8,38 +8,38 @@ from pathlib import Path
 import pytest
 
 from inferno.model_registry import (
-    VALID_MODEL_EXTENSIONS,
     DEFAULT_MODEL_CHAT_SETTINGS,
     DEFAULT_MODEL_VISION_SETTINGS,
     MODELS_STATE_VERSION,
+    VALID_MODEL_EXTENSIONS,
     ModelSettingsValidationError,
     ModelStoreConfig,
-    model_format_for_filename,
-    validate_model_url,
-    validate_model_url_format,
     _has_valid_model_extension,
+    _is_discoverable_local_model_filename,
     _sanitize_filename,
     _slugify_id,
-    _unique_model_id,
     _unique_filename,
-    is_qwen35_a3b_filename,
-    model_supports_vision_filename,
-    normalize_model_settings,
-    build_model_capabilities,
+    _unique_model_id,
+    any_model_ready,
     apply_model_chat_defaults,
-    get_model_by_id,
-    _is_discoverable_local_model_filename,
-    model_file_path,
-    model_file_present,
+    build_model_capabilities,
+    delete_model,
     describe_model_storage,
-    resolve_model_runtime_path,
     discover_local_model_filenames,
     ensure_models_state,
-    save_models_state,
+    get_model_by_id,
+    is_qwen35_a3b_filename,
+    model_file_path,
+    model_file_present,
+    model_format_for_filename,
+    model_supports_vision_filename,
+    normalize_model_settings,
     register_model_url,
-    delete_model,
+    resolve_model_runtime_path,
+    save_models_state,
     update_model_settings,
-    any_model_ready,
+    validate_model_url,
+    validate_model_url_format,
 )
 
 
@@ -142,7 +142,7 @@ def test_validate_model_url_bad_extension():
 
 
 def test_validate_model_url_litertlm():
-    ok, reason, name = validate_model_url("https://example.com/model.litertlm")
+    ok, _reason, name = validate_model_url("https://example.com/model.litertlm")
     assert ok is True
     assert name == "model.litertlm"
 
@@ -490,7 +490,7 @@ def test_delete_model_removes_file(store):
     ensure_models_state(store)
     register_model_url(store, "https://example.com/to-delete.gguf")
     (store.models_dir / "to-delete.gguf").write_bytes(b"data")
-    ok, reason, deleted_file, freed, was_active = delete_model(store, model_id="to-delete")
+    ok, reason, deleted_file, freed, _was_active = delete_model(store, model_id="to-delete")
     assert ok is True
     assert reason == "deleted"
     assert deleted_file is True
@@ -539,7 +539,7 @@ def test_delete_model_symlink_inside_models_dir_deletes_target(store, tmp_path):
     state = ensure_models_state(store)
     target = next(m for m in state["models"] if m["filename"] == "linked.gguf")
 
-    ok, reason, deleted_file, freed, _ = delete_model(store, model_id=target["id"])
+    ok, _reason, deleted_file, freed, _ = delete_model(store, model_id=target["id"])
 
     assert ok is True
     assert deleted_file is True

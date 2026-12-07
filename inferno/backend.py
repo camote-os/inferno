@@ -5,8 +5,9 @@ import json
 import os
 import random
 import time
+from collections.abc import AsyncIterator
 from dataclasses import dataclass
-from typing import Any, AsyncIterator, Protocol
+from typing import Any, Protocol
 
 import httpx
 
@@ -274,8 +275,8 @@ def _estimate_usage(payload: dict[str, Any], content: str) -> dict[str, int]:
 
 def _to_sse_line(payload: dict[str, Any] | str) -> bytes:
     if isinstance(payload, str):
-        return f"data: {payload}\n\n".encode("utf-8")
-    return f"data: {json.dumps(payload, separators=(',', ':'))}\n\n".encode("utf-8")
+        return f"data: {payload}\n\n".encode()
+    return f"data: {json.dumps(payload, separators=(',', ':'))}\n\n".encode()
 
 
 async def _fake_stream(

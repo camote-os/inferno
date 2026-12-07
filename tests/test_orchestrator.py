@@ -11,22 +11,21 @@ import httpx
 import pytest
 
 from inferno.orchestrator import (
-    READY_HEALTH_POLLS_REQUIRED,
     MAX_CONSECUTIVE_FAILURES,
+    READY_HEALTH_POLLS_REQUIRED,
+    check_health,
     empty_readiness_state,
     empty_runtime_switch_state,
-    reset_readiness,
-    resolve_readiness,
-    check_health,
+    prepare_activation_runtime,
     probe_inference_slot,
     refresh_readiness,
-    restart_inference_process,
+    reset_readiness,
     resolve_mmproj_for_launch,
     resolve_no_mmap,
+    resolve_readiness,
+    restart_inference_process,
     run_inference_tick,
-    prepare_activation_runtime,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -355,7 +354,7 @@ async def test_restart_terminates_running_process():
     readiness = empty_readiness_state()
     readiness["model_path"] = "/m/test.gguf"
 
-    new_readiness, terminated, reason = await restart_inference_process(
+    _new_readiness, terminated, reason = await restart_inference_process(
         readiness=readiness,
         process=proc,
         model_path="/m/test.gguf",
@@ -371,7 +370,7 @@ async def test_restart_terminates_running_process():
 async def test_restart_cleans_stale_processes():
     stray_kill = AsyncMock(return_value=2)
 
-    new_readiness, terminated, reason = await restart_inference_process(
+    _new_readiness, terminated, reason = await restart_inference_process(
         readiness=empty_readiness_state(),
         process=None,
         model_path="/m/test.gguf",
@@ -610,7 +609,7 @@ async def test_tick_launch_returns_none_downgrades_readiness(tick_env, monkeypat
 def test_prepare_activation_incompatible_device(tmp_path):
     runtimes_dir = tmp_path / "runtimes"
     runtimes_dir.mkdir()
-    should_switch, reason, family = prepare_activation_runtime(
+    should_switch, reason, _family = prepare_activation_runtime(
         model_filename="test.gguf",
         model_format="gguf",
         current_family="llama_cpp",
@@ -647,7 +646,7 @@ def test_prepare_activation_finds_slot(tmp_path):
     runtime_json = slot_dir / "runtime.json"
     runtime_json.write_text(json.dumps({"family": "llama_cpp", "profile": "pi5-opt"}))
 
-    should_switch, reason, family = prepare_activation_runtime(
+    should_switch, _reason, family = prepare_activation_runtime(
         model_filename="test.gguf",
         model_format="gguf",
         current_family="litert",
